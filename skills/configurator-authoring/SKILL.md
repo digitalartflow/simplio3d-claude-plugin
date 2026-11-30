@@ -41,7 +41,7 @@ For anything beyond a single small edit, summarise the plan in the user's words 
 | Show or hide a block, variant, 3D object, 3D part or material depending on other selections — including which modules a shopper placed | `create_conditional_rule`, `update_conditional_rule` (see `references/conditional-logic.md`) |
 | A number input that resizes the model | `set_numeral_variants` with a `dimension` parameter: list every part that changes in `targetPartNames`, and mark parts that should move instead of stretch (handles, legs) as `fixed` in `positionParts` (see `references/visibility-and-targeting.md`) |
 | Text or an uploaded image printed onto the model | `set_text_input_targets`, `set_file_upload_targets` |
-| Modules that snap together | `configure_modular_settings`, `create_modular_variant`, `update_modular_variant`, `set_snap_side_constraint` (see `references/modular.md`) |
+| Modules that snap together | `configure_modular_settings`, `create_modular_variant`, `update_modular_variant`, `set_snap_side_constraint` (see `references/modular.md`; leave "One Module Per Side" off unless the user asks for it on an add-on block) |
 | Delete a block, variant, rule or module | `delete_option_block`, `delete_variant`, `delete_conditional_rule`, `delete_modular_variant`. These are proposals the user approves in Simplio3D. |
 
 Bigger jobs have a guided workflow. When `start_workflow` is available, prefer it: it asks the user whenever something is ambiguous and never guesses.

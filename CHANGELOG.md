@@ -2,6 +2,11 @@
 
 All notable changes to the Simplio3D plugin for Claude. The plugin follows [semantic versioning](https://semver.org); the `version` in `.claude-plugin/plugin.json` is raised with every release.
 
+## 1.6.2 — November 30, 2026
+
+- Modular configurators: "One Module Per Side" is left off unless the user asks for it on an add-on block (Simplio3D 1.19.3). Besides one module per side, it refuses two of a block's long, narrow modules next to each other, so it breaks rows of cabinets, shelving or sofa sections. Turning it on now lists the modules it would refuse; the authoring skill says when to use it and to tell the user both effects.
+- The configurator audit explains `modular-one-per-side-blocks-row`: the setting is on for a block whose modules sit in a row; the fix is to turn it off.
+
 ## 1.6.1 — November 27, 2026
 
 - Removed an unused SVG logo from the assets folder. Anthropic's plugin directory now accepts an SVG only as the plugin's own icon, so it held back versions 1.5.1 and 1.6.0; this release brings their changes (the UV mapping skill and 7-day approvals) to the directory. The skills themselves are unchanged.

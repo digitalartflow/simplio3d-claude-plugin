@@ -6,7 +6,7 @@ In a Modular project, shoppers drag modules (shelves, walls, roof sections) into
 
 | Goal | Tool |
 |---|---|
-| Palette and snapping behaviour for a modular block (snap distance, one module per side, rotation) | `configure_modular_settings` |
+| Palette and snapping behaviour for a modular block (snap distance, rotation, add method, "One Module Per Side") | `configure_modular_settings` |
 | A module the shopper can place | `create_modular_variant`; it references a 3D model already in the scene |
 | Change a module (label, thumbnail, snap sides, offsets) | `update_modular_variant` |
 | Which faces of a host module another module may snap onto | `set_snap_side_constraint` |
@@ -20,6 +20,20 @@ Each module has faces: `left`, `right`, `front`, `back`, `top`, `bottom`. A snap
 
 - Enable only the faces that should connect. A roof section that only sits on walls needs `bottom` on the roof and `top` on the wall.
 - `set_snap_side_constraint` blocks faces **of the host**: "Left Extra may only attach to the Main's left side" blocks every other face of the Main for that module.
+
+## "One Module Per Side": usually leave it off
+
+`oneModulePerSidePerBlock` is off by default. It does two things:
+
+- each side of a placed module accepts one module from this block;
+- two of the block's long, narrow modules (short side at most 70% of the long side) that face the same way are refused next to each other. Square-ish modules still attach.
+
+So:
+
+- **Leave it off** for a block whose modules sit next to each other in a row: cabinets, lockers, shelving, wardrobes, kitchens, sofa sections, fences, roof runs. With it on, some modules stop connecting and the shopper only sees "Module must connect to an existing part". Where modules may turn, they attach turned 90° instead.
+- **Turn it on only** when the user asks for at most one module of a block on each side of another module, typically add-ons (wall or side panels, doors) attached to modules of a different block. Never turn it on to keep things tidy.
+- When it is turned on, `configure_modular_settings` lists the modules it would refuse. Tell the user both effects and ask them to try a row in Preview.
+- `validate_project` reports a block the setting breaks as `modular-one-per-side-blocks-row`. The fix is to turn the setting off.
 
 ## Rules you must follow
 

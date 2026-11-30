@@ -51,6 +51,7 @@ Codes returned by `validate_project` and `get_project_health`. "Safe fix" means 
 | rule-contradictory-conditions | An "all" rule requires a variant to be both selected and not selected, so it can never fire. | Fix the conditions. Sometimes intentional as a permanent hide. |
 | variants-scope-on-category-block | A per-variant rule on a "From Category" material block; those variant ids change, so it is unreliable. | Use a block-level rule, or switch the block to Manual mode. |
 | modular-self-snap-wrong-scope | A modular rule that reacts to its own block uses a scope that only works for 3D objects or parts. | Change the rule's scope. |
+| modular-one-per-side-blocks-row | "One Module Per Side" is on for a modular block whose long, narrow modules sit next to each other in a row. Besides one module per side, the setting refuses them side by side (or turns them 90° when they may rotate), and the shopper only sees "Module must connect to an existing part". The finding lists the modules. | Turn the setting off, unless the block holds add-ons (wall panels, doors) attached to another block's modules. |
 | disable-rule-block-missing / disable-rule-variant-missing | A modular "disable snap sides" rule references a module that no longer exists. | Update or delete it. |
 
 ## Materials
