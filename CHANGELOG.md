@@ -2,6 +2,12 @@
 
 All notable changes to the Simplio3D plugin for Claude. The plugin follows [semantic versioning](https://semver.org); the `version` in `.claude-plugin/plugin.json` is raised with every release.
 
+## 1.6.3 — December 1, 2026
+
+- "None" options (Simplio3D 1.19.4): an option with no material — such as "No artwork" — now takes the block's material off its parts in the Simplio3D configurator, and the parts show what was under it. The materials skill builds "None" choices that way (`assign_material` with `clear: true`), hides a part with the option's visibility when it should disappear, and never uses an invisible material, which hides what is behind it such as an uploaded image.
+- The configurator audit explains `material-variant-invisible` (an option paints a material at 1 % opacity or less) and no longer tells you to fill every Select Material option without a material: that is right for an intentional "None" choice.
+- Conditional logic: a block or material a rule hides now takes its material off the model; the authoring reference says so, with the exceptions.
+
 ## 1.6.2 — November 30, 2026
 
 - Modular configurators: "One Module Per Side" is left off unless the user asks for it on an add-on block (Simplio3D 1.19.3). Besides one module per side, it refuses two of a block's long, narrow modules next to each other, so it breaks rows of cabinets, shelving or sofa sections. Turning it on now lists the modules it would refuse; the authoring skill says when to use it and to tell the user both effects.

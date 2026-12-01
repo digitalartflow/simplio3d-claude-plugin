@@ -59,10 +59,11 @@ Codes returned by `validate_project` and `get_project_health`. "Safe fix" means 
 | Code | What it means | Typical fix |
 |---|---|---|
 | variant-material-missing | A variant uses a material that was deleted from the library. | Assign an existing material. |
-| variant-material-data-missing | A Select Material variant has no material, so it renders as a flat placeholder. | Assign one. |
+| variant-material-data-missing | A Select Material variant has no material: choosing it takes the block's material off its parts (they show what was under it) and its swatch shows a placeholder. | Right for an intentional "None" choice — say so; otherwise assign a material. |
 | variant-material-ref-dangling | A variant points at a shared material entry that is missing. Error. | Re-assign the material named in the finding. |
 | material-missing-pbr-data | A variant has a material id but no saved material data, so it renders as a plain colour. | Re-assign the material. |
-| material-variant-target-drift | Variants of one material option paint different parts; usually every finish should paint the same parts. | Align the targets. |
+| material-variant-target-drift | Variants of one material option paint different parts; usually every finish should paint the same parts. Switching gives the parts the new choice doesn't paint back what they had before. | Align the targets. |
+| material-variant-invisible | An option paints an invisible (opacity 1 % or less) material, usually as a "None" choice. It still covers the part and hides what is behind it, such as an uploaded image. | Clear the option's material (`assign_material` with `clear: true`) to show what was under it, or hide the part with `set_variant_visibility` to make it disappear. |
 | material-color-variant-missing | A variant selects a colour that isn't one of its colour options, so the first colour is shown instead. | Re-pick the colour. |
 | transmission-fallback-opaque | A gemstone or glass material's see-through look is solid, so AR, older embedded viewers and slow devices show an opaque object. Warning. | Make the material Transparent with an opacity below 100 (the Material Editor offers a one-click fix). |
 | transmission-thickness-zero | A glass material has wall thickness 0 (a warning); for gemstones it is informational, because stones are traced inside their mesh. | Give glass a small wall thickness. |

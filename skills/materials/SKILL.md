@@ -41,6 +41,13 @@ For a whole new finish option ("let customers choose Oak, Walnut or Black for th
 
 To remove a material from a variant but keep its target parts and colour swatches, call `assign_material` with `clear: true`.
 
+### "None" options ("No artwork", "No finish")
+
+- An option with **no material and no colour** is how a "None" choice is built (`assign_material` with `clear: true` on that variant). In the Simplio3D configurator (from Simplio3D 1.19.4), choosing it takes the block's material off its parts, which then show what was under it: another option's material, a Fixed Material, or the 3D model's own material. Unticking a checkbox option, a block hidden by a conditional rule and a material hidden by a rule take their material off the same way, except blocks set to "Apply default even when hidden".
+- **To make a part disappear** (a logo plate, an accessory), hide it with the option's visibility (`set_variant_visibility`) instead: with no material, the part shows its own material from the 3D model.
+- **Never use an invisible (0 % opacity) material** for either. It is still a material: it stays on the part and hides what is behind it, such as an image the shopper uploaded. `validate_project` reports it as `material-variant-invisible` (a cut-out at 0 % is not reported).
+- Two blocks that paint the same part (a faceplate colour, then an artwork) stack: the newest choice shows, and taking it back shows the one under it.
+
 ## Fixed Material blocks
 
 A Fixed Material block applies materials or plain colours automatically — the shopper never chooses. Use `set_fixed_materials` with entries of a library material id or a hex colour, a target model (or every model) and target meshes (or every mesh). `mode` is `replace` (default), `append` or `clear`. Unknown part names come back as warnings; group names are refused, because materials apply to meshes.

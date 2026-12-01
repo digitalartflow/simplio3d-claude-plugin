@@ -21,6 +21,8 @@ Picking the wrong one is the most common mistake. "Only when" wording means `sho
 | `3d-parts` | Individual meshes inside a model |
 | `materials` | Material choices |
 
+A block a rule hides takes its material off the model, and a material a rule hides comes off too (Simplio3D 1.19.4): the parts show what was under it. A block set to "Apply default even when hidden" keeps its material. A text or image upload block hidden by a rule clears its text or image; a Pattern Designer or Design Canvas block keeps its last design.
+
 For `3d` and `3d-parts`, every name is checked against the real model file. Get names from `list_model_parts`, `get_scene_hierarchy` or `find_scene_objects`.
 
 ## Conditions
