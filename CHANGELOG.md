@@ -2,6 +2,12 @@
 
 All notable changes to the Simplio3D plugin for Claude. The plugin follows [semantic versioning](https://semver.org); the `version` in `.claude-plugin/plugin.json` is raised with every release.
 
+## 1.6.4 — December 3, 2026
+
+- Minimum order quantities (Simplio3D 1.20.0): the authoring skill sets a minimum total across a number input's quantity fields ("at least 10 pieces across the sizes") with `set_minimum_quantity`, optionally waived by an option such as "Replenishment order", and checks one or tests an order with `check_minimum_quantity`.
+- Reordering: `reorder_variants` also puts Pattern Designer designs in the order shoppers see them.
+- Publish readiness: for WooCommerce, `get_commerce_status` now says whether customers can edit configured items from the cart.
+
 ## 1.6.3 — December 1, 2026
 
 - "None" options (Simplio3D 1.19.4): an option with no material — such as "No artwork" — now takes the block's material off its parts in the Simplio3D configurator, and the parts show what was under it. The materials skill builds "None" choices that way (`assign_material` with `clear: true`), hides a part with the option's visibility when it should disappear, and never uses an invisible material, which hides what is behind it such as an uploaded image.

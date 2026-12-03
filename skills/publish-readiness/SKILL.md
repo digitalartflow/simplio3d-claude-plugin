@@ -18,7 +18,7 @@ If `start_workflow` is available, start the `prepare-for-publishing` workflow (r
 3. `get_option_blocks`, `get_pricing_blocks`, `get_pricing_formula`: options, prices and SKU coverage.
 4. `get_form_fields`: the quote or checkout form.
 5. `get_project_settings`: display settings such as whether the options sidebar and price are shown.
-6. `get_commerce_status`, only if that tool is available and the user sells through Shopify or WooCommerce.
+6. `get_commerce_status`, only if that tool is available and the user sells through Shopify or WooCommerce. For WooCommerce it also says whether customers can edit configured items from the cart, and what is missing if they can't.
 
 ## Check
 
