@@ -1,5 +1,3 @@
-![Simplio3D](assets/simplio3d-icon.png)
-
 # Simplio3D for Claude
 
 Work with your real [Simplio3D](https://www.simplio3d.com) 3D product configurators from Claude. Ask Claude to audit a configurator before it goes live, explain why an option is hidden, calculate what a configuration costs, add a material option, or check whether a project is ready to publish. Claude reads your actual projects through Simplio3D's official connector and follows Simplio3D's own approval rules for anything that touches prices.
