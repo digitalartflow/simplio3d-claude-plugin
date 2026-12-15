@@ -2,6 +2,12 @@
 
 All notable changes to the Simplio3D plugin for Claude. The plugin follows [semantic versioning](https://semver.org); the `version` in `.claude-plugin/plugin.json` is raised with every release.
 
+## 1.7.0 — December 15, 2026
+
+- Share links (Simplio3D 1.21.0): `get_share_status` says whether a project's share link is on, off or was never created, and shows any share-link change waiting for approval. `set_share_link` proposes turning a link on or off; the user approves it in Simplio3D (Dashboard → AI Changes). The publish-readiness skill offers that proposal when the user asks to turn sharing on, and still never publishes by itself.
+- Read-only connections: before promising a change, the skills call `get_connection_capabilities`, which says whether this connection can make or propose changes, its Write access permissions, the user's role and plan, and the steps for anything it can't do. A call refused with `read_only_connection` or `missing_scope` carries the exact reconnect steps for the user; the skills pass them on and don't retry. A `role_forbidden` refusal is about the workspace role, not the connection.
+- Publish readiness: the `prepare-for-publishing` workflow now also checks the store behind an Add to Cart button (connected, project linked to a product).
+
 ## 1.6.4 — December 3, 2026
 
 - Minimum order quantities (Simplio3D 1.20.0): the authoring skill sets a minimum total across a number input's quantity fields ("at least 10 pieces across the sizes") with `set_minimum_quantity`, optionally waived by an option such as "Replenishment order", and checks one or tests an order with `check_minimum_quantity`.

@@ -14,7 +14,8 @@ The user should never need to know tool names, project UUIDs or block ids. You r
 - **No Simplio3D tools at all**: the connector is not connected yet.
   - claude.ai, Desktop, Cowork: open this plugin's **Connectors** tab (or Customize → Connectors), select **Simplio3D**, choose **Connect**, sign in at app.simplio3d.ai and approve.
   - Claude Code: run `/mcp`, select **simplio3d**, choose **Authenticate**.
-- **Only read tools** (nothing named `create_…`, `update_…`, `set_…`): the connection was approved read-only, which is the default. To make changes, the user disconnects and reconnects, then ticks the write permissions they want on the Simplio3D consent screen.
+- **Only read tools** (nothing named `create_…`, `update_…`, `set_…`): the connection was approved read-only, which is the default. It can't make or propose any change. To make changes, the user disconnects and reconnects, then ticks the write permissions they want on the Simplio3D consent screen.
+- Before you tell the user a change is possible, call `get_connection_capabilities` (pass the tools you plan to use in `tools`). It says whether this connection can make changes, which Write access permissions it has, the user's role and plan, and the steps for anything not allowed. You can always explain what a change would do; just don't promise to make it.
 - Never ask the user to paste a password, API key or `smcp_` token into the conversation. Sign-in always happens on app.simplio3d.ai.
 
 ## Resolve names to ids
@@ -45,6 +46,8 @@ Tool errors arrive as `[category] message`.
 |---|---|---|
 | `[forbidden]` | The user's role in this workspace doesn't allow this action (a viewer seat can only read). | Explain it plainly. The workspace owner or an admin can change the role in Simplio3D → Members. Don't retry. |
 | A tool you need isn't in your tool list | The connection wasn't granted that permission (scope). | Tell the user which permission to tick when reconnecting, for example "Propose pricing, SKU and formula changes". |
+| An error with `code` `read_only_connection` or `missing_scope` | The connection is read-only, or lacks the permission this change needs. Nothing was changed or proposed. | Give the user the error's `message` (it has the reconnect steps: Dashboard → Integrations → AI Connections, revoke, reconnect, tick the permission under Write access). Don't retry the call. |
+| `code` `role_forbidden` | The user's workspace role (for example Viewer) can't do this. Reconnecting doesn't help. | The workspace owner or an admin can change the role in Simplio3D → Dashboard → Members. |
 | `[not_found]` | The item doesn't exist in **this** workspace. Ids from another workspace always look like this. | Re-resolve by name. If it still isn't there, it may live in a different workspace: the user reconnects and picks that workspace on the consent screen. |
 | `[validation]` | An argument was wrong. | Read the message, fix the call, retry once. |
 | `[conflict]` | A proposed change went stale because the project changed. | Re-read the project and propose again. |
@@ -57,7 +60,7 @@ Tool errors arrive as `[category] message`.
 
 ## Changes and approvals
 
-- Simplio3D decides which changes need the user's approval. Pricing, SKUs, deletions, bulk edits and store changes come back with `status: "proposed"`, a `pendingChangeId` and an approval link (`approveUrl` or `approvalUrl`). Nothing changes until the user approves it in Simplio3D, at that link or in Dashboard → AI Changes. Proposals wait 7 days, and when the user approves one Simplio3D checks it against the project first: if the project changed in a way that affects it, the user reviews the updated change before it applies.
+- Simplio3D decides which changes need the user's approval. Pricing, SKUs, deletions, bulk edits, store changes and share links come back with `status: "proposed"`, a `pendingChangeId` and an approval link (`approveUrl` or `approvalUrl`). Nothing changes until the user approves it in Simplio3D, at that link or in Dashboard → AI Changes. Proposals wait 7 days, and when the user approves one Simplio3D checks it against the project first: if the project changed in a way that affects it, the user reviews the updated change before it applies.
 - Say "proposed" for those, give the approval link, and never say they were applied. There is no tool that approves a change, and you must not try to find a way around approval.
 - `list_pending_changes` and `get_pending_change` show what is waiting and its status: `awaiting-approval`, `applied`, `canceled` (the user rejected it) or `expired`.
 - Other edits apply straight away. Most can be undone from Simplio3D → Dashboard → AI Changes.
@@ -67,9 +70,9 @@ Tool errors arrive as `[category] message`.
 
 ## What this connector never does
 
-It never returns passwords, API keys, store credentials or email (SMTP) passwords, and it cannot publish a project, connect a store or email customers. If the user asks for any of those, don't guess a value or a workaround; tell them where each is managed:
+It never returns passwords, API keys, store credentials or email (SMTP) passwords, and it cannot publish a project by itself, connect a store or email customers. (`set_share_link` only proposes turning a project's share link on or off; the user approves it.) If the user asks for any of those, don't guess a value or a workaround; tell them where each is managed:
 
 - Shopify and WooCommerce connections: Simplio3D → Dashboard → Integrations. Dashboard → Integrations → Shopify is only for connecting the merchant's own Shopify app (Client ID + Secret). The Simplio3D app for Shopify is installed from the Shopify App Store and managed from the Shopify admin (Apps → Simplio3D) — the dashboard never installs it, so there may be no secret to look up at all.
 - A project's email (SMTP) settings: the project editor → Project Settings → Email. The password itself belongs to their email provider.
 - AI connections like this one: Dashboard → Integrations → AI Connections.
-- Publishing: the project editor's **Share** dialog.
+- Publishing: the project editor's **Share** dialog, or a `set_share_link` proposal the user approves in Dashboard → AI Changes. A share password, allowed domains and embed code are only in the Share dialog.
