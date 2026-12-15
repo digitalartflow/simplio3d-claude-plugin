@@ -2,6 +2,10 @@
 
 All notable changes to the Simplio3D plugin for Claude. The plugin follows [semantic versioning](https://semver.org); the `version` in `.claude-plugin/plugin.json` is raised with every release.
 
+## 1.7.2 — December 15, 2026
+
+- SECURITY.md no longer says the plugin contains an image: since 1.7.1 it is text files only. Nothing else changed.
+
 ## 1.7.1 — December 15, 2026
 
 - Removed the two bundled images (the plugin icon and the logo at the top of this README). Anthropic's plugin directory now refuses any text update to a plugin that contains images or fonts, so it held back 1.6.4 and would have held back 1.7.0. The directory still serves 1.5.0; this release brings every change since then to it. The skills are the same as in 1.7.0.

@@ -2,7 +2,7 @@
 
 ## What this plugin contains
 
-Instructions for Claude (skills in `skills/`), the address of Simplio3D's remote connector (`.mcp.json`), documentation and one image. It contains no executable code, hooks, local servers, credentials or tracking.
+Instructions for Claude (skills in `skills/`), the address of Simplio3D's remote connector (`.mcp.json`) and documentation, all as text files. It contains no executable code, hooks, local servers, credentials or tracking.
 
 ## Where the security boundary is
 
